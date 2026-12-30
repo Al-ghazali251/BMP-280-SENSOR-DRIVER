@@ -1,0 +1,29 @@
+# Userspace build output
+userspace_driver/bmp280_test
+*.o
+
+# Kernel module build output
+*.ko
+*.mod
+*.mod.c
+*.mod.o
+.*.cmd
+.tmp_versions/
+modules.order
+Module.symvers
+*.dtbo
+
+# Editor and OS files
+.vscode/
+*~
+*.swp
+.DS_Store
+
+# Shell and desktop config files, in case a repo is created in a home directory
+.bash_history
+.bash_logout
+.bashrc
+.profile
+.gitconfig
+.config/
+.sudo_as_admin_successful

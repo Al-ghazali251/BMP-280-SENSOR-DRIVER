@@ -1,5 +1,4 @@
 #include "bmp280.h"
-#include <stdio.h>
 #include <unistd.h>
 
 
@@ -38,20 +37,12 @@ int bmp280_read_regs(struct bmp280 *dev,
 
 int bmp280_read_calibration(struct bmp280 *dev)
 {
-    uint8_t calib_data[24];
+    uint8_t calib_data[BMP280_CALIB_LENGTH];
 
     /* Read calibration registers 0x88 to 0x9F */
-    if (bmp280_read_regs(dev, 0x88, calib_data, 24) < 0){
+    if (bmp280_read_regs(dev, BMP280_CALIB_START,
+                         calib_data, BMP280_CALIB_LENGTH) < 0)
         return -1;
-	printf("Calibration bytes:\n");}
-
-for (int i = 0; i < 24; i++)
-{
-    printf("%02X ", calib_data[i]);
-
-    if ((i + 1) % 8 == 0)
-        printf("\n");
-}
 
     /* Temperature calibration values */
 
@@ -189,16 +180,6 @@ int bmp280_read_measurements(struct bmp280 *dev,
                          data,
                          6) < 0)
         return -1;
-printf("Measurement bytes: ");
-
-for (int i = 0; i < 6; i++)
-{
-    printf("%02X ", data[i]);
-}
-
-printf("\n");
-
-
 
     /* Combine pressure bytes */
     *raw_pressure =
@@ -240,9 +221,7 @@ var2 = (((x * x) >> 12) *
     t_fine = var1 + var2;
 
     *temperature = (t_fine * 5 + 128) >> 8;
-   printf("var1 = %d\n", var1);
-printf("var2 = %d\n", var2);
-printf("t_fine = %d\n", t_fine);
+
     dev->t_fine = t_fine;
 
     return 0;
